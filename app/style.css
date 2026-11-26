@@ -1,0 +1,294 @@
+/* Dompet Keluarga Mahesa — gaya situs.
+   Palet hangat ala buku kas keluarga: krem sebagai alas, hijau daun sebagai warna
+   utama, kuning madu sebagai aksen. Tipografi sistem, tanpa font eksternal, supaya
+   situs tetap ringan dan bekerja tanpa jaringan. */
+
+:root {
+  --cream: #faf6ee;
+  --paper: #fffdf7;
+  --ink: #24312b;
+  --muted: #5a6b62;
+  --line: #e4ddd0;
+  --green: #2e7d5b;
+  --green-dark: #1f6f54;
+  --green-soft: #e3efe8;
+  --honey: #e9a13b;
+  --honey-soft: #fdf1dc;
+  --red: #c65d4a;
+  --red-soft: #fbe9e4;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(36, 49, 43, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: var(--green-dark); }
+a:hover { color: var(--green); }
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.4em 0 0.3em; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; margin: 0 0 0.5em; }
+h3 { font-size: 1.05rem; margin: 0; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 62ch; }
+.muted { color: var(--muted); }
+.spaced { margin-top: 1.6em; }
+.num { text-align: right; white-space: nowrap; }
+.in { color: var(--green-dark); font-weight: 600; }
+.out { color: var(--red); font-weight: 600; }
+
+/* Header dan navigasi */
+.site-header {
+  background: var(--green-dark);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.header-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand-mark { color: var(--honey); }
+#main-nav { display: flex; gap: 0.2rem; flex-wrap: wrap; margin-left: auto; }
+#main-nav a {
+  color: #d9e8de;
+  text-decoration: none;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+#main-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+#main-nav a.active { background: var(--honey); color: #2c2103; font-weight: 700; }
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2.5rem;
+}
+
+.site-footer {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 1.2rem 1rem 2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Kartu dan grid */
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem 1.15rem;
+}
+.grid { display: grid; gap: 1rem; margin: 0.85rem 0; }
+.grid.stats { grid-template-columns: repeat(4, 1fr); }
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.grid.budget-grid { grid-template-columns: repeat(3, 1fr); }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.2rem;
+  align-items: start;
+  margin-bottom: 0.4rem;
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  margin: 0.4em 0;
+}
+.hero h1 { font-size: 1.8rem; }
+.hero-card { background: var(--green-soft); border-color: #c8ddd2; }
+
+.stat-label { color: var(--muted); font-size: 0.9rem; }
+.stat-value { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em; margin: 0.15em 0; }
+.stat-value.big { font-size: 1.9rem; }
+.stat-sub { color: var(--muted); font-size: 0.9rem; }
+.stat.good { border-top: 4px solid var(--green); }
+.stat.bad { border-top: 4px solid var(--red); }
+.stat.warn { border-top: 4px solid var(--honey); }
+
+/* Bilah progres */
+.bar {
+  height: 10px;
+  background: #ece6d8;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 0.5rem 0;
+}
+.bar-fill { height: 100%; border-radius: 99px; }
+
+/* Tabel */
+.table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.table th, .table td { padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.table tr:last-child td { border-bottom: none; }
+
+.tag {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.dot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: baseline;
+}
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge.ok { background: var(--green-soft); color: var(--green-dark); }
+.badge.warn { background: var(--honey-soft); color: #7a5200; }
+.badge.danger { background: var(--red-soft); color: var(--red); }
+
+/* Daftar dan legenda */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: none; }
+.bill-line { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.legend { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+.legend li { display: flex; gap: 0.4rem; align-items: baseline; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.legend li:last-child { border-bottom: none; }
+.legend-name { flex: 1; }
+.legend-value { font-weight: 700; white-space: nowrap; }
+.tips, .steps { margin: 0.4rem 0; padding-left: 1.2rem; }
+.tips li, .steps li { margin: 0.45rem 0; }
+
+.link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.link-grid a {
+  display: block;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.8rem;
+  background: var(--cream);
+}
+.link-grid a:hover { border-color: var(--green); }
+.link-grid strong { display: block; color: var(--ink); }
+.link-grid span { color: var(--muted); font-size: 0.9rem; }
+
+/* Formulir dan tombol */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+  align-items: end;
+}
+.form-grid label, .calc-income {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+input, select {
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #cfc7b4;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.form-actions { display: flex; align-items: end; }
+.btn {
+  display: inline-block;
+  background: var(--green-dark);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { background: var(--green); color: #fff; }
+.btn.ghost { background: transparent; color: var(--green-dark); border: 2px solid var(--green-dark); }
+.btn.ghost:hover { background: var(--green-soft); }
+.btn.small { padding: 0.35rem 0.7rem; font-size: 0.9rem; }
+.btn.danger { background: var(--red); }
+.btn.danger:hover { background: #a94a3a; }
+.budget-form { display: flex; gap: 0.5rem; align-items: end; margin-top: 0.6rem; }
+.budget-form label { flex: 1; }
+.budget-head { display: flex; align-items: center; gap: 0.5rem; }
+.budget-head h3 { flex: 1; }
+.add-funds { display: flex; gap: 0.5rem; align-items: end; margin-top: 0.8rem; }
+.add-funds label { flex: 1; }
+.bill-card { display: flex; flex-direction: column; }
+.bill-card .btn { align-self: flex-start; margin-top: auto; }
+.calc-income input { font-size: 1.2rem; font-weight: 700; max-width: 22rem; }
+
+canvas { width: 100%; display: block; }
+
+/* Ponsel */
+@media (max-width: 860px) {
+  .grid.stats, .grid.two, .grid.three, .grid.budget-grid, .link-grid { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.7rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .nav-toggle { display: block; }
+  #main-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    margin: 0;
+  }
+  #main-nav.open { display: flex; }
+  #main-nav a { padding: 0.6rem 0.4rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+  .table { font-size: 0.88rem; }
+  .stat-value { font-size: 1.35rem; }
+  main { padding-top: 0.8rem; }
+}
